@@ -1,0 +1,12 @@
+plugins { id 'net.neoforged.moddev.legacyforge' }
+apply from: rootProject.file('gradle/common.gradle')
+legacyForge { version = forge_120 }
+mixin {
+    add sourceSets.main, 'not_your_friend.refmap.json'
+    config 'not_your_friend.mixins.json'
+}
+dependencies { annotationProcessor 'org.spongepowered:mixin:0.8.5:processor' }
+jar { manifest.attributes(['MixinConfigs': 'not_your_friend.mixins.json']) }
+repositories { maven { url 'https://maven.maxhenkel.de/repository/public'; content { includeGroup 'de.maxhenkel.voicechat' } } }
+dependencies { compileOnly('de.maxhenkel.voicechat:voicechat-api:2.6.27') { transitive = false } }
+sourceSets.main.java.srcDir '../common-1.20.1/src/main/java'

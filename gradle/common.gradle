@@ -1,0 +1,31 @@
+// Maven Central intermittently returns 404 for existing files from some hosts; use Google's mirror of it.
+repositories.withType(MavenArtifactRepository).configureEach { repo ->
+    if (repo.url.host == 'repo.maven.apache.org') repo.url = uri('https://maven-central.storage-download.googleapis.com/maven2/')
+}
+// Shared by every target: pulls in ../common and fills in mod metadata.
+repositories {
+    maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+    mavenCentral()
+    maven { url 'https://libraries.minecraft.net/' }
+    maven { url 'https://maven.fabricmc.net/' }
+}
+
+def props = new Properties()
+file('../mod.properties').withInputStream { props.load(it) }
+version = props.version
+group = props.group
+base.archivesName = "${props.id}-${project.name}"
+sourceSets.main {
+    java.srcDir '../common/src/main/java'
+    resources.srcDir '../common/src/main/resources'
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = project.name.endsWith('1.21.1') ? 21 : 17
+}
+def meta = props.collectEntries { k, v -> [(k): v] }
+processResources {
+    inputs.properties meta
+    filesMatching(['fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml', 'pack.mcmeta']) { expand meta }
+}
+jar { from(rootProject.file('LICENSE')) }

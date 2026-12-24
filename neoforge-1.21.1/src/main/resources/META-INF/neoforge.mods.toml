@@ -1,0 +1,17 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All rights reserved, modpacks allowed"
+[[mods]]
+modId="${id}"
+version="${version}"
+displayName="${name}"
+authors="${authors}"
+description="${description}"
+[[mixins]]
+config="not_your_friend.mixins.json"
+[[dependencies.${id}]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

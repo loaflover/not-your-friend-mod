@@ -1,0 +1,19 @@
+pluginManagement {
+    repositories {
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+        mavenCentral()
+        maven { url 'https://maven.fabricmc.net/' }
+        maven { url 'https://maven.neoforged.net/releases' }
+        gradlePluginPortal()
+    }
+    plugins {
+        id 'fabric-loom' version '1.11.8'
+        id 'net.neoforged.moddev' version '2.0.151'
+        id 'net.neoforged.moddev.legacyforge' version '2.0.151'
+    }
+}
+// Downloads the Java 17 that Forge 1.20.1 needs when it is not installed.
+plugins { id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0' }
+rootProject.name = 'not-your-friend'
+// Every <loader-version> folder with a build.gradle becomes a project.
+rootDir.listFiles().findAll { new File(it, 'build.gradle').exists() }.sort().each { include it.name }
