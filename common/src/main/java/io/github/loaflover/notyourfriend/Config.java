@@ -21,6 +21,11 @@ public final class Config {
     public double health = 20;
     public boolean voices = true;
     public boolean tellPlayers = true;
+    public boolean chat = true;
+    public boolean solo = true;
+    public double attackChance = 0.7;
+    public int shortestVisit = 90;
+    public int longestVisit = 240;
 
     private final List<String> lines = new ArrayList<>();
     private final Properties in = new Properties();
@@ -43,11 +48,16 @@ public final class Config {
         c.maxMinutesBetween = Math.max(c.minMinutesBetween, c.maxMinutesBetween);
         c.aloneRadius = c.num("aloneRadius", c.aloneRadius, 8, 256, "A player is alone when nobody else is within this many blocks");
         c.friendDistance = c.num("friendDistance", c.friendDistance, 8, 100000, "The real friend must be at least this far away");
+        c.solo = c.flag("solo", c.solo, "With only one player online, in single player for example, it looks and acts like that player");
+        c.shortestVisit = (int) c.num("shortestVisit", c.shortestVisit, 5, 3600, "Seconds it behaves more or less like a friend, at least");
+        c.longestVisit = Math.max(c.shortestVisit, (int) c.num("longestVisit", c.longestVisit, 5, 3600, "And at most"));
+        c.attackChance = c.num("attackChance", c.attackChance, 0, 1, "How often it ends in an attack. Otherwise it walks off and is gone. It always fights back when hit enough");
         c.damage = c.num("damage", c.damage, 0, 100, "Damage per hit. Armour and difficulty count, and peaceful means none. 0 = it never attacks");
         c.canKill = c.flag("canKill", c.canKill, "If false, it stops at one heart and disappears");
         c.health = c.num("health", c.health, 1, 1000, "How much damage it takes before it dies");
-        c.voices = c.flag("voices", c.voices, "With Simple Voice Chat installed: replay things players said. Only players who typed /notyourfriend voice on are ever recorded");
-        c.tellPlayers = c.flag("tellPlayers", c.tellPlayers, "Tell players about the voice option when they join");
+        c.chat = c.flag("chat", c.chat, "It writes things in chat that the friend wrote before. Only the haunted player sees them, and the server log marks them");
+        c.voices = c.flag("voices", c.voices, "With Simple Voice Chat installed: replay things players said. Only players who typed /notyourfriend voice true are ever recorded");
+        c.tellPlayers = c.flag("tellPlayers", c.tellPlayers, "Tell players when they join that their movement and chat are copied, and how to refuse");
         try {
             if (file.getParent() != null) Files.createDirectories(file.getParent());
             Files.write(file, c.lines, StandardCharsets.UTF_8);

@@ -3,3 +3,4 @@ apply from: rootProject.file('gradle/common.gradle')
 neoForge { version = neoforge_121 }
 repositories { maven { url 'https://maven.maxhenkel.de/repository/public'; content { includeGroup 'de.maxhenkel.voicechat' } } }
 dependencies { compileOnly('de.maxhenkel.voicechat:voicechat-api:2.6.27') { transitive = false } }
+processResources { filesMatching('*.mixins.json') { filter { line -> line.contains('"refmap"') ? null : line } } }

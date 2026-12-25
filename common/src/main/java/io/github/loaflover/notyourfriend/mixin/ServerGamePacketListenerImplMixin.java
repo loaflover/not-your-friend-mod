@@ -27,6 +27,7 @@ public abstract class ServerGamePacketListenerImplMixin {
         packet.dispatch(new ServerboundInteractPacket.Handler() {
             @Override
             public void onInteraction(InteractionHand hand) {
+                if (hand == InteractionHand.MAIN_HAND) NotYourFriend.poke(player);
             }
 
             @Override
